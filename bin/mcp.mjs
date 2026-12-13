@@ -3,7 +3,7 @@
  * StackScope — Tech Stack & Ad Pixel Detector MCP Server (Zero-Dependency Node.js 18+ MCP stdio Server)
  *
  * Run locally via:
- *   npx -y github:yun87457-web/tech-stack-ad-pixel-mcp
+ *   npx -y stackscope-tech-stack-ad-pixel-mcp
  *
  * Authentication (choose one):
  *   - APIFY_TOKEN   (Apify Standby Streamable HTTP MCP backend — Free tier available)
@@ -12,7 +12,7 @@
 import readline from "node:readline";
 
 const SERVER_NAME = "stackscope-tech-stack-ad-pixel-mcp";
-const SERVER_VERSION = "1.1.1";
+const SERVER_VERSION = "1.3.1";
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--tech-stack-ad-pixel-detector.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/tech-stack-ad-pixel-detector";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/website-tech-stack-ad-pixels-and-saas-detector";
@@ -77,11 +77,7 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "scan_domains",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/scan"
-    }
+    "name": "scan_domains"
   },
   {
     "description": "Extract paid advertising pixels and tracking IDs from company domains by scanning homepage scripts and unpacking static Google Tag Manager (gtm.js) containers without a headless browser: returns Google Ads AW- IDs, Meta Pixel IDs, LinkedIn Partner IDs, TikTok Pixel IDs, Bing UET IDs, GA4 G- IDs, HubSpot Portal IDs, and a direct Google Ads Transparency Center link.",
@@ -111,11 +107,7 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "extract_ad_pixels",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/scan"
-    }
+    "name": "extract_ad_pixels"
   },
   {
     "description": "Ultra-fast DNS-only (no HTTP) enterprise SaaS & email stack check via MX, SPF, TXT, and DMARC records (~50-200ms). Detects Google Workspace, Microsoft 365, Stripe, OpenAI Enterprise, Anthropic, Cursor, Slack, Notion, Linear, HubSpot, Klaviyo, DocuSign, Rippling, and Greenhouse even on WAF-protected sites.",
@@ -149,11 +141,7 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "check_enterprise_saas",
-    "rapidapi": {
-      "method": "POST",
-      "path": "/scan"
-    }
+    "name": "check_enterprise_saas"
   }
 ];
 
@@ -381,7 +369,7 @@ async function handleRequest(msg) {
           isError: true,
           content: [{
             type: "text",
-            text: `Free trial error (${err.message}). Set APIFY_TOKEN (${APIFY_URL}) or RAPIDAPI_KEY (${RAPIDAPI_URL}) for full access.`
+            text: `Free trial error (${err.message}). Free Apify accounts include $5/month in credit when you set APIFY_TOKEN (${APIFY_URL}), or use RAPIDAPI_KEY (${RAPIDAPI_URL}).`
           }]
         }
       });

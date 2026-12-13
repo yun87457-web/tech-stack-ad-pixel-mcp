@@ -1,6 +1,6 @@
 ![Cover](./cover.png)
 
-# Website Tech Stack, Ad Pixels & SaaS Detector — REST API & MCP Server
+# Website Tech Stack, Ad Pixels, and SaaS Detector (REST API and MCP Server)
 
 [![yun87457-web/tech-stack-ad-pixel-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/tech-stack-ad-pixel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/tech-stack-ad-pixel-mcp)
 [![Tech Stack & Ad Pixel Detector MCP connector](https://glama.ai/mcp/connectors/io.github.yun87457-web/tech-stack-ad-pixel-detector-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.yun87457-web/tech-stack-ad-pixel-detector-mcp)
@@ -10,6 +10,12 @@ Detect `180+` web technologies, paid advertising conversion pixels (Google Ads, 
 
 ### Explicit HTML Coverage & CRM Scan Confidence (`v1.2`)
 - **No silent WAF false negatives:** Every scan row now emits `htmlInspected` (`true`/`false`), `scanConfidence` (`high` | `medium` | `none`), `scanConfidenceScore` (`0.00–1.00`), `scanCoverageNote` (`full_http_and_dns` vs `dns_verified_waf_blocked_html`), and `scannedAt` (UTC RFC3339). Downstream CRMs immediately distinguish a clean HTML+DNS scan (`high 0.98`) from a Cloudflare/Akamai `403` DNS-only fallback (`medium 0.72`, `htmlInspected: false`) so `hasAdPixels: false` is never misread when HTML was blocked.
+
+### Recent Updates (v1.3.1)
+- Added 7 fixed-header CSV summary columns (`cmsSummary`, `ecommerceSummary`, `analyticsSummary`, `adsSummary`, `crmSummary`, `hostingSummary`, `aiDevToolsSummary`) for direct Clay, Google Sheets, and Excel imports.
+- Raised default DNS concurrency from 6 to 25 workers and skipped duplicate www retries after redirects.
+- Lowered Apify pay-per-event pricing to $0.90 per 1,000 domains ($0 start fee). Free Apify accounts include $5/month in credit with `APIFY_TOKEN` (roughly 5,500 domains/month).
+- Run locally via `npx -y stackscope-tech-stack-ad-pixel-mcp`.
 
 ## Access Channels
 
@@ -80,7 +86,7 @@ Explore our live open dataset of **100 top Shopify DTC & B2B SaaS domains** scan
 Run directly in Claude Desktop, Cursor, Windsurf, or Cline using Node.js 18+ (supports either `APIFY_TOKEN` or `RAPIDAPI_KEY`):
 
 ```bash
-npx -y github:yun87457-web/tech-stack-ad-pixel-mcp
+npx -y stackscope-tech-stack-ad-pixel-mcp
 ```
 
 ```json
@@ -88,7 +94,7 @@ npx -y github:yun87457-web/tech-stack-ad-pixel-mcp
   "mcpServers": {
     "tech-stack-ad-pixel": {
       "command": "npx",
-      "args": ["-y", "github:yun87457-web/tech-stack-ad-pixel-mcp"],
+      "args": ["-y", "stackscope-tech-stack-ad-pixel-mcp"],
       "env": { "RAPIDAPI_KEY": "YOUR_FREE_RAPIDAPI_KEY" }
     }
   }

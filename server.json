@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yun87457-web/tech-stack-ad-pixel-detector-mcp",
-  "title": "Website Tech Stack, Ad Pixels & SaaS Detector MCP Server",
-  "description": "Browserless Go MCP: 180+ web techs, static GTM ad-pixel IDs (Meta/AW/GA4) & 70+ DNS SaaS checks.",
+  "title": "Website Tech Stack, Ad Pixels, and DNS SaaS MCP Server",
+  "description": "Detect 180+ web technologies, consent-gated GTM ad pixels, /ads.txt lines, and 70+ DNS-verified SaaS tools.",
   "repository": {
     "url": "https://github.com/yun87457-web/tech-stack-ad-pixel-mcp",
     "source": "github"
   },
-  "version": "1.2.1",
+  "version": "1.3.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -26,14 +26,14 @@
     {
       "registryType": "npm",
       "identifier": "stackscope-tech-stack-ad-pixel-mcp",
-      "version": "1.1.1",
+      "version": "1.3.1",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "APIFY_TOKEN",
-          "description": "Optional Apify API token for full batch & MCP quota (works keyless in free trial mode)",
+          "description": "Optional Apify API token for full quota ($5/month free credit on free Apify accounts; works keyless in limited trial mode)",
           "isRequired": false,
           "isSecret": true
         }
