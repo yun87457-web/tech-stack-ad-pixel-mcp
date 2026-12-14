@@ -7,7 +7,7 @@
     "url": "https://github.com/yun87457-web/tech-stack-ad-pixel-mcp",
     "source": "github"
   },
-  "version": "1.3.1",
+  "version": "1.3.2",
   "remotes": [
     {
       "type": "streamable-http",
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "stackscope-tech-stack-ad-pixel-mcp",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "transport": {
         "type": "stdio"
       },

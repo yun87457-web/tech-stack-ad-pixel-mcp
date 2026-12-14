@@ -12,7 +12,7 @@
 import readline from "node:readline";
 
 const SERVER_NAME = "stackscope-tech-stack-ad-pixel-mcp";
-const SERVER_VERSION = "1.3.1";
+const SERVER_VERSION = "1.3.2";
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--tech-stack-ad-pixel-detector.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/tech-stack-ad-pixel-detector";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/website-tech-stack-ad-pixels-and-saas-detector";
@@ -77,7 +77,14 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "scan_domains"
+    "name": "scan_domains",
+    "annotations": {
+      "title": "Scan Domains for Tech Stack, Ad Pixels, and DNS SaaS",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
   },
   {
     "description": "Extract paid advertising pixels and tracking IDs from company domains by scanning homepage scripts and unpacking static Google Tag Manager (gtm.js) containers without a headless browser: returns Google Ads AW- IDs, Meta Pixel IDs, LinkedIn Partner IDs, TikTok Pixel IDs, Bing UET IDs, GA4 G- IDs, HubSpot Portal IDs, and a direct Google Ads Transparency Center link.",
@@ -107,7 +114,14 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "extract_ad_pixels"
+    "name": "extract_ad_pixels",
+    "annotations": {
+      "title": "Extract Paid Ad Pixels and GTM Tracking IDs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
   },
   {
     "description": "Ultra-fast DNS-only (no HTTP) enterprise SaaS & email stack check via MX, SPF, TXT, and DMARC records (~50-200ms). Detects Google Workspace, Microsoft 365, Stripe, OpenAI Enterprise, Anthropic, Cursor, Slack, Notion, Linear, HubSpot, Klaviyo, DocuSign, Rippling, and Greenhouse even on WAF-protected sites.",
@@ -141,7 +155,14 @@ const TOOLS = [
       },
       "type": "object"
     },
-    "name": "check_enterprise_saas"
+    "name": "check_enterprise_saas",
+    "annotations": {
+      "title": "Check DNS-Verified Enterprise SaaS and Email Stack",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
   }
 ];
 
@@ -283,7 +304,7 @@ async function handleRequest(msg) {
       jsonrpc: "2.0",
       id,
       result: {
-        tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
+        tools: TOOLS.map(({ name, description, annotations, inputSchema }) => ({ name, description, annotations, inputSchema }))
       }
     });
   }
