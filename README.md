@@ -1,6 +1,6 @@
 # Tech Stack & Ad Pixel Detector (`v1.4.9`) — Wappalyzer & BuiltWith Alternative
 
-Fast, browserless Go alternative to BuiltWith and Wappalyzer. Detect **226 HTTP/HTML/Header technologies** and **88 DNS rules** (**270+ unique combined**), unpack static **Google Tag Manager (`gtm.js`)** AST containers including constant (`__c`) and **domain/environment-aware lookup-table (`__smm`) macros** plus **same-apex first-party sGTM/gtag loaders** (`fly.io` live verified), flag **consent-gated pixels** (`consentGated`, `consentTools`, `consentModeDefaultDenied`), deduplicate rebrands deterministically with **`mergedInputs` audit trail**, support opt-in **WAF-only proxy retry (`retryWafWithProxy`)**, inherit apex DNS intelligence on subdomains (`docs.stripe.com`, `blog.hubspot.com`), and verify internal enterprise SaaS & email tools via public DNS (`MX`/`SPF`/`TXT`/`DMARC`) — available as an Apify Batch Actor (`1,000` domains in `11.14s` at `92.5 MB` peak RAM via disk spill), real-time Standby REST API (`2.94s` for 60 domains), and compact Streamable HTTP `/mcp` server.
+Fast, browserless Go alternative to BuiltWith and Wappalyzer. Detect **226 HTTP/HTML/Header technologies**, **88 TXT/SPF + 10 MX DNS rules**, and **67 unique TXT SaaS tools** (**292 unique combined**), unpack static **Google Tag Manager (`gtm.js`)** AST containers including constant (`__c`) and **domain/environment-aware lookup-table (`__smm`) macros** plus **same-apex first-party sGTM/gtag loaders** (`fly.io` live verified), flag **consent-gated pixels** (`consentGated`, `consentTools`, `consentModeDefaultDenied`), deduplicate rebrands deterministically with **`mergedInputs` audit trail**, support opt-in **WAF-only proxy retry (`retryWafWithProxy`)**, inherit apex DNS intelligence on subdomains (`docs.stripe.com`, `blog.hubspot.com`), and verify internal enterprise SaaS & email tools via public DNS (`MX`/`SPF`/`TXT`/`DMARC`) — available as an Apify Batch Actor (`1,000` domains in `11.14s` at `92.5 MB` peak RAM via disk spill), real-time Standby REST API (`2.94s` for 60 domains), and compact Streamable HTTP `/mcp` server.
 
 > **Video Walkthroughs:** [Tech Stack & Ad Pixel Detector](https://youtu.be/usgnYxpwmpY) · [GTM Ad Pixel Detector](https://youtu.be/LT7xJyNmpQo)
 
@@ -12,7 +12,7 @@ Fast, browserless Go alternative to BuiltWith and Wappalyzer. Detect **226 HTTP/
 
 | Capability | **Ours (`v1.4.9`)** | OSS Wappalyzer* | `automation-lab/tech-stack` | `automation-lab/wappalyzer` | `rl1987/wappalyzer` | `lergassy/wappalyzer` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Price / 1K domains (Free)** | **`$0.90`** (`$0.65` Gold+) | Self-host | `$2.00` | `$1.80` | `$1.20` | `$10.00` |
+| **Price / 1K domains (Free)** | **`$0.45`** (`$0.30` Gold+) | Self-host | `$2.00` | `$1.80` | `$1.20` | `$10.00` |
 | **Actor start fee** | **`$0`** | — | `$0.035` | `$0.005` | `$0` | `$0` |
 | **Default Apify RAM** | **`256 MB`** | — | `256 MB` | `512 MB` | `512 MB` | `512 MB` |
 | **Detection depth (19 DTC + SaaS)* ** | **`23.0 / site`** (`10/10` DTC ads) | `5.9 / site`* | — | — | — | — |
@@ -41,7 +41,7 @@ Fast, browserless Go alternative to BuiltWith and Wappalyzer. Detect **226 HTTP/
 
 | Capability | Typical Apify Tech-Stack Actors | 4GB Browser Crawlers | **This Go Engine (`256 MB`)** |
 | :--- | :--- | :--- | :--- |
-| **Price per 1,000 domains** | `$1.60–$5.60 / 1K` | Higher compute + proxy cost | **`$0.90 / 1K` Free (`$0.65 / 1K` Gold+, `$0` start fee)** |
+| **Price per 1,000 domains** | `$1.60–$5.60 / 1K` | Higher compute + proxy cost | **`$0.45 / 1K` Free (`$0.30 / 1K` Gold+, `$0` start fee)** |
 | **Consent-gated GTM pixels** | Sees `GTM-...` only | Blocked by cookie banners | **Static GTM AST + `__c` & domain/env `__smm` macro resolver** |
 | **4-digit LinkedIn & 17-digit Meta IDs** | Often missed / rounded | Heavy browser boot cost | **Exact `json.Number` precision + JSON-unescaped scanning** |
 | **Subdomain CRM URLs (`docs.stripe.com`)** | Empty DNS / MX | Misses internal SaaS | **Automatic apex DNS inheritance (`+16–19` verified SaaS)** |
@@ -179,7 +179,7 @@ Exposed MCP tools (all support `maxResults` and return compact JSON + `structure
 
 ## Pricing & Verified Performance (`60`-Domain & `1,000`-Domain Live Benchmarks)
 
-- **`$0` Actor start fee** — **`$0.90 / 1,000` domains** on Free tier (down to **`$0.65 / 1,000`** on Gold+, vs `$1.20–$10.00 / 1,000` for named Apify Wappalyzer/tech-stack Actors).
+- **`$0` Actor start fee** — **`$0.45 / 1,000` domains** on Free tier (down to **`$0.30 / 1,000`** on Gold+, **11,100+ domains free/mo** on `$5` credit, vs `$1.20–$10.00 / 1,000` for named Apify Wappalyzer/tech-stack Actors).
 - **Zero wasted spend:** Filtered-out and unreachable domains cost **`$0`**.
 - **Verified Live Apify Cloud `256 MB` Benchmarks (`v1.4.7–v1.4.9`):**
   - **60-domain live batch & Standby (incl. redirects, DTC & SaaS):** **`56 emitted + 4 merged = 60/60` (`0` unreachable, `0` lost rows)** — `52` full HTTP + DNS + `4` clean WAF DNS-verified, **`23.9` avg technologies** (`51` on `klaviyo.com`)
@@ -209,7 +209,7 @@ Domains with `scanStatus: "unreachable"` are never charged a pay-per-event fee.
 ## How to Use Website Tech Stack & Ad Pixel Detector (Step-by-Step Tutorial)
 
 1. **Enter your target domains** — paste company domains (`klaviyo.com`), URLs, or B2B work emails (`ceo@linear.app`), or click **Start** immediately with the prefilled sample list.
-2. **Select your scan layers** — keep `unpackGtm: true` to extract Meta/Google/TikTok/LinkedIn/Reddit pixel IDs hidden inside Google Tag Manager (`gtm.js`), and `checkDns: true` to verify 70+ internal SaaS tools even on WAF-blocked sites.
+2. **Select your scan layers** — keep `unpackGtm: true` to extract Meta/Google/TikTok/LinkedIn/Reddit pixel IDs hidden inside Google Tag Manager (`gtm.js`), and `checkDns: true` to verify 67 unique internal SaaS tools over DNS TXT even on WAF-blocked sites.
 3. **Optional qualification filters** — enable `onlyWithAdPixels: true` or set `mustHaveAny` / `mustNotHave` so only qualified leads are returned and billed.
 4. **Click Start** — finishes in seconds on `256 MB` RAM with zero headless browsers or proxies.
 5. **Export or integrate** — export clean JSON/CSV/Excel for Clay/HubSpot/Salesforce, schedule monitoring runs, or connect AI agents via Streamable HTTP MCP (`/mcp`).
@@ -228,6 +228,6 @@ Explore other fast, browserless Go data & MCP Actors built on the same low-memor
 
 - **[Google Ads Transparency Scraper & MCP](https://apify.com/spiky_closet/google-ads-transparency-scraper)** — Extract active Google Search, YouTube & Display ads, EU/EEA+TR DSA reach, and B2B ad-spend screening.
 - **[Website Tech Stack, GTM Ad Pixels & DNS SaaS Detector](https://apify.com/spiky_closet/tech-stack-ad-pixel-detector)** — Detect 226 HTTP + 88 DNS technologies, unpack static `gtm.js` containers (incl. domain/env `__smm` macros) for ad pixel IDs, and inherit apex DNS on subdomains.
-- **[B2B Hiring Signals, Tech Stack & Salary API (13 ATS)](https://apify.com/spiky_closet/ats-jobs-hiring-intel)** — Zero-false-positive detection across 13 ATS platforms (incl. Gem, Teamtailor, Pinpoint, Rippling) with salary normalization, visa/experience/benefits & freshness scoring.
+- **[B2B Hiring Signals, Tech Stack & Salary API (17 ATS)](https://apify.com/spiky_closet/ats-jobs-hiring-intel)** — Zero-false-positive detection across 17 proxy-free ATS platforms plus 699K+ global jobs, salary normalization, velocity deltas & freshness scoring.
 - **[Website Contacts, SaaS Pricing & /llms.txt Extractor](https://apify.com/spiky_closet/website-contacts-pricing-intel)** — Extract role-classified business emails, 12+ socials, live `/pricing` tiers, DNS MX/SPF, and `/llms.txt` briefs.
 - **[SEC EDGAR Startup Funding (Form D), Insider Buys (Form 4) & 8-K](https://apify.com/spiky_closet/sec-funding-insider-mcp)** — Query official SEC filings with SPV filtering, VWAP insider cluster buys, and `EX-99.1` press releases.
