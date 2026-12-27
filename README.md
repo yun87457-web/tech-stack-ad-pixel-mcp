@@ -1,5 +1,7 @@
 # Tech Stack & Ad Pixel Detector (`v1.4.9`) — Wappalyzer & BuiltWith Alternative
 
+[![yun87457-web/tech-stack-ad-pixel-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/tech-stack-ad-pixel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/tech-stack-ad-pixel-mcp)
+
 Fast, browserless Go alternative to BuiltWith and Wappalyzer. Detect **226 HTTP/HTML/Header technologies**, **88 TXT/SPF + 10 MX DNS rules**, and **67 unique TXT SaaS tools** (**292 unique combined**), unpack static **Google Tag Manager (`gtm.js`)** AST containers including constant (`__c`) and **domain/environment-aware lookup-table (`__smm`) macros** plus **same-apex first-party sGTM/gtag loaders** (`fly.io` live verified), flag **consent-gated pixels** (`consentGated`, `consentTools`, `consentModeDefaultDenied`), deduplicate rebrands deterministically with **`mergedInputs` audit trail**, support opt-in **WAF-only proxy retry (`retryWafWithProxy`)**, inherit apex DNS intelligence on subdomains (`docs.stripe.com`, `blog.hubspot.com`), and verify internal enterprise SaaS & email tools via public DNS (`MX`/`SPF`/`TXT`/`DMARC`) — available as an Apify Batch Actor (`1,000` domains in `11.14s` at `92.5 MB` peak RAM via disk spill), real-time Standby REST API (`2.94s` for 60 domains), and compact Streamable HTTP `/mcp` server.
 
 > **Video Walkthroughs:** [Tech Stack & Ad Pixel Detector](https://youtu.be/usgnYxpwmpY) · [GTM Ad Pixel Detector](https://youtu.be/LT7xJyNmpQo)
