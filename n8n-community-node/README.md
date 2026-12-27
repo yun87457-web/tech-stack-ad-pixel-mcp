@@ -1,24 +1,19 @@
 # n8n-nodes-stackscope-tech-pixels
 
-Official n8n community node for **StackScope** — Browserless Tech Stack, GTM Ad Pixel & DNS SaaS Detector API.
-
-## Installation
-
-In n8n, open **Settings → Community Nodes → Install** and enter:
-
-```
-n8n-nodes-stackscope-tech-pixels
-```
-
-## Credentials
-
-1. Subscribe to the free Basic plan on RapidAPI (`website-tech-stack-ad-pixels-and-saas-detector`).
-2. In n8n, create a **StackScope RapidAPI** credential and paste your `x-rapidapi-key`.
+n8n community node for detecting website tech stacks, unpacked Google Tag Manager ad pixels, authorized `ads.txt` sellers, and DNS verified SaaS vendors.
 
 ## Operations
 
-- **Scan Domains (`POST /scan`)**: Detect 180+ web technologies, consent-gated GTM ad pixels, and 70+ DNS-verified SaaS tools.
+Scan Domains checks up to 10 domains per call with optional GTM container unpacking, MX and SPF DNS SaaS detection, DNS only fast mode, `ads.txt` parsing, pixel gating, and include or exclude technology filters.
 
-## Links
+## Setup
 
-- GitHub & Ready-to-Import n8n Template: https://github.com/yun87457-web/tech-stack-ad-pixel-mcp
+Install `n8n-nodes-stackscope-tech-pixels` from Settings and then Community Nodes in n8n. Get a free RapidAPI key on [Tech Stack and Ad Pixels StackScope on RapidAPI](https://rapidapi.com/HYunLe/api/website-tech-stack-ad-pixels-and-saas-detector). Add your key in the credential panel and save to run a fast DNS scan check.
+
+## AI Agent Support
+
+`usableAsTool` is enabled so n8n AI Agent nodes can qualify leads by tech stack and ad pixels natively.
+
+## License
+
+MIT

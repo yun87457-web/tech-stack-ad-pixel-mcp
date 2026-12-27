@@ -1,28 +1,44 @@
 {
   "name": "n8n-nodes-stackscope-tech-pixels",
-  "version": "1.0.0",
-  "description": "n8n community node & workflow bundle for StackScope — Tech Stack & Ad Pixel Detector MCP Server",
+  "version": "2.0.0",
+  "description": "n8n community node for detecting website tech stacks, GTM unpacked ad pixels, ads.txt sellers, and DNS-verified SaaS tools via RapidAPI",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
-    "mcp",
-    "model-context-protocol",
+    "tech-stack",
+    "ad-pixels",
+    "gtm",
+    "dns",
     "wappalyzer",
-    "builtwith"
+    "builtwith",
+    "stackscope"
   ],
   "license": "MIT",
+  "author": {
+    "name": "AdPulse Labs",
+    "email": "hle62065@gmail.com"
+  },
   "homepage": "https://github.com/yun87457-web/tech-stack-ad-pixel-mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yun87457-web/tech-stack-ad-pixel-mcp.git"
+    "url": "git+https://github.com/yun87457-web/tech-stack-ad-pixel-mcp.git",
+    "directory": "n8n-community-node"
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "build": "n8n-node build && node -e \"const fs=require('fs'),p=require('path');for(const d of fs.readdirSync('nodes')){const f=p.join('nodes',d,d+'.node.json');if(fs.existsSync(f))fs.copyFileSync(f,p.join('dist',f));}\"",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "scan": "scan-community-package ."
+  },
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/StackScopeApi.credentials.js"
     ],
@@ -30,7 +46,15 @@
       "dist/nodes/StackScope/StackScope.node.js"
     ]
   },
+  "dependencies": {},
   "peerDependencies": {
-    "n8n-workflow": ">=1.0.0"
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4",
+    "@n8n/scan-community-package": "^1.9.0",
+    "eslint": "^9.29.0",
+    "n8n-workflow": "^3.7.3",
+    "typescript": "^5.9.2"
   }
 }
