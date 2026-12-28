@@ -20,7 +20,7 @@ const RAPIDAPI_HOST = "website-tech-stack-ad-pixels-and-saas-detector.p.rapidapi
 const REST_BASE_URL = process.env.REST_BASE_OVERRIDE || `https://${RAPIDAPI_HOST}`;
 const TOOLS = [
   {
-    "description": "Scan 1-200 company domains, URLs, or emails for 150+ website technologies, unpacked Google Tag Manager (GTM) paid ad pixel IDs (Google Ads AW-, Meta, LinkedIn, TikTok, Bing, GA4), and DNS MX/SPF/TXT/DMARC enterprise SaaS tools (resilient even on WAF HTTP 403 sites). Supports lead qualification filters (mustHaveAny, mustHaveAll, mustNotHave, onlyWithAdPixels).",
+    "description": "Scan 1-200 company domains, URLs, or emails for 150+ website technologies, unpacked Google Tag Manager (GTM) paid ad pixel IDs (Google Ads AW-, Meta, LinkedIn, TikTok, Bing, GA4), and DNS MX/SPF/TXT/DMARC enterprise SaaS tools (resilient even on WAF HTTP 403 sites). Supports lead qualification filters (mustHaveAny, mustHaveAll, mustNotHave, onlyWithAdPixels). Defaults: unpackGtm=true, checkDns=true, checkAdsTxt=false. Routing: Use scan_domains when you need the complete HTTP + GTM + DNS report per domain. Use extract_ad_pixels instead when you only need paid ad pixel IDs and tracking tags (skips DNS). Use check_enterprise_saas instead when you only need fast DNS-only SaaS and email-stack checks (skips HTTP). Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event billing at $0.45/1K Free with $0 on unreachable/filtered domains), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true with a message on missing/too many domains, upstream HTTP errors, or timeouts (45s).",
     "inputSchema": {
       "properties": {
         "checkAdsTxt": {
@@ -84,10 +84,76 @@ const TOOLS = [
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": ["count", "results"],
+      "properties": {
+        "count": { "type": "integer", "description": "Number of domain reports in results." },
+        "results": {
+          "type": "array",
+          "description": "Domain technology, ad pixel, and DNS SaaS scan reports.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": { "type": "string" },
+              "input": { "type": "string" },
+              "finalUrl": { "type": "string" },
+              "finalDomain": { "type": "string" },
+              "scanStatus": { "type": "string" },
+              "htmlInspected": { "type": "boolean" },
+              "scanConfidence": { "type": "string" },
+              "scanConfidenceScore": { "type": "number" },
+              "scanCoverageNote": { "type": "string" },
+              "scannedAt": { "type": "string" },
+              "httpStatus": { "type": "integer" },
+              "title": { "type": "string" },
+              "scanDurationMs": { "type": "integer" },
+              "summaryBadges": { "type": "string" },
+              "hasAdPixels": { "type": "boolean" },
+              "pixelDetectionMode": { "type": "string" },
+              "consentGated": { "type": "boolean" },
+              "consentTools": { "type": "array", "items": { "type": "string" } },
+              "adPlatforms": { "type": "array", "items": { "type": "string" } },
+              "gtmContainerIds": { "type": "array", "items": { "type": "string" } },
+              "googleAdsIds": { "type": "array", "items": { "type": "string" } },
+              "ga4MeasurementIds": { "type": "array", "items": { "type": "string" } },
+              "metaPixelIds": { "type": "array", "items": { "type": "string" } },
+              "linkedinPartnerIds": { "type": "array", "items": { "type": "string" } },
+              "tiktokPixelIds": { "type": "array", "items": { "type": "string" } },
+              "bingUetIds": { "type": "array", "items": { "type": "string" } },
+              "otherPixelIds": { "type": "object" },
+              "hubspotPortalId": { "type": "string" },
+              "googleAdsTransparencyUrl": { "type": "string" },
+              "emailProvider": { "type": "string" },
+              "emailSenders": { "type": "array", "items": { "type": "string" } },
+              "dmarcPolicy": { "type": "string" },
+              "verifiedDnsSaaS": { "type": "array", "items": { "type": "string" } },
+              "dnsSignalNote": { "type": "string" },
+              "aiAndDevTools": { "type": "array", "items": { "type": "string" } },
+              "crmAndMarketing": { "type": "array", "items": { "type": "string" } },
+              "ecommerceAndPayments": { "type": "array", "items": { "type": "string" } },
+              "frontendAndCms": { "type": "array", "items": { "type": "string" } },
+              "cdnAndInfra": { "type": "array", "items": { "type": "string" } },
+              "totalTechnologies": { "type": "integer" },
+              "technologyNames": { "type": "array", "items": { "type": "string" } },
+              "categories": { "type": "object" },
+              "technologies": { "type": "array", "items": { "type": "object" } },
+              "mxHosts": { "type": "array", "items": { "type": "string" } },
+              "firstPartyGtmDetected": { "type": "boolean" },
+              "firstPartyGtmUrls": { "type": "array", "items": { "type": "string" } },
+              "adsTxt": { "type": "object" },
+              "redirectedDomain": { "type": "boolean" },
+              "mergedInputs": { "type": "array", "items": { "type": "string" } },
+              "consentModeDefaultDenied": { "type": "boolean" }
+            }
+          }
+        }
+      }
     }
   },
   {
-    "description": "Extract paid advertising pixels and tracking IDs from company domains by scanning homepage scripts and unpacking static Google Tag Manager (gtm.js) containers without a headless browser: returns Google Ads AW- IDs, Meta Pixel IDs, LinkedIn Partner IDs, TikTok Pixel IDs, Bing UET IDs, GA4 G- IDs, HubSpot Portal IDs, and a direct Google Ads Transparency Center link.",
+    "description": "Extract paid advertising pixels and tracking IDs from company domains by scanning homepage scripts and unpacking static Google Tag Manager (gtm.js) containers without a headless browser: returns Google Ads AW- IDs, Meta Pixel IDs, LinkedIn Partner IDs, TikTok Pixel IDs, Bing UET IDs, GA4 G- IDs, HubSpot Portal IDs, and a direct Google Ads Transparency Center link. Defaults: checkAdsTxt=false, onlyWithAdPixels=false (DNS lookups skipped). Routing: Use extract_ad_pixels when you only need ad pixel and analytics IDs. Use scan_domains instead when you also want full HTTP tech-stack and DNS SaaS data. Use check_enterprise_saas instead for fast DNS-only SaaS and email-stack checks. Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event billing at $0.45/1K Free with $0 on unreachable/filtered domains), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true with a message on missing/too many domains, upstream HTTP errors, or timeouts (45s).",
     "inputSchema": {
       "properties": {
         "checkAdsTxt": {
@@ -121,10 +187,40 @@ const TOOLS = [
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": ["count", "results"],
+      "properties": {
+        "count": { "type": "integer", "description": "Number of pixel summaries in results." },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": { "type": "string" },
+              "scanStatus": { "type": "string" },
+              "hasAdPixels": { "type": "boolean" },
+              "adPlatforms": { "type": "array", "items": { "type": "string" } },
+              "gtmContainerIds": { "type": "array", "items": { "type": "string" } },
+              "googleAdsIds": { "type": "array", "items": { "type": "string" } },
+              "ga4MeasurementIds": { "type": "array", "items": { "type": "string" } },
+              "metaPixelIds": { "type": "array", "items": { "type": "string" } },
+              "linkedinPartnerIds": { "type": "array", "items": { "type": "string" } },
+              "tiktokPixelIds": { "type": "array", "items": { "type": "string" } },
+              "bingUetIds": { "type": "array", "items": { "type": "string" } },
+              "otherPixelIds": { "type": "object" },
+              "hubspotPortalId": { "type": "string" },
+              "googleAdsTransparencyUrl": { "type": "string" },
+              "adsTxt": { "type": "object" }
+            }
+          }
+        }
+      }
     }
   },
   {
-    "description": "Ultra-fast DNS-only (no HTTP) enterprise SaaS & email stack check via MX, SPF, TXT, and DMARC records (~50-200ms). Detects Google Workspace, Microsoft 365, Stripe, OpenAI Enterprise, Anthropic, Cursor, Slack, Notion, Linear, HubSpot, Klaviyo, DocuSign, Rippling, and Greenhouse even on WAF-protected sites.",
+    "description": "Ultra-fast DNS-only (no HTTP) enterprise SaaS & email stack check via MX, SPF, TXT, and DMARC records (~50-200ms). Detects Google Workspace, Microsoft 365, Stripe, OpenAI Enterprise, Anthropic, Cursor, Slack, Notion, Linear, HubSpot, Klaviyo, DocuSign, Rippling, and Greenhouse even on WAF-protected sites. Routing: Use check_enterprise_saas when you only need fast DNS-verified SaaS and email-stack signals without HTTP fetching. Use scan_domains instead when you also want HTML tech-stack and ad-pixel detection. Use extract_ad_pixels instead when you only need paid ad pixels. Auth & cost: Authenticate via APIFY_TOKEN ($0 start fee, $5/mo free credit, Pay-Per-Event billing at $0.45/1K Free with $0 on unreachable/filtered domains), RAPIDAPI_KEY, or omit both for the rate-limited zero-key free trial. Errors: Returns isError=true with a message on missing/too many domains, upstream HTTP errors, or timeouts (45s).",
     "inputSchema": {
       "properties": {
         "domain": {
@@ -162,6 +258,30 @@ const TOOLS = [
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": true
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": ["count", "results"],
+      "properties": {
+        "count": { "type": "integer", "description": "Number of DNS SaaS summaries in results." },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": { "type": "string" },
+              "scanStatus": { "type": "string" },
+              "emailProvider": { "type": "string" },
+              "emailSenders": { "type": "array", "items": { "type": "string" } },
+              "dmarcPolicy": { "type": "string" },
+              "verifiedDnsSaaS": { "type": "array", "items": { "type": "string" } },
+              "aiAndDevTools": { "type": "array", "items": { "type": "string" } },
+              "hubspotPortalId": { "type": "string" },
+              "mxHosts": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
     }
   }
 ];
@@ -271,7 +391,7 @@ async function handleRequest(msg) {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: params?.protocolVersion || "2024-11-05",
+        protocolVersion: params?.protocolVersion || "2025-06-18",
         capabilities: { tools: {} },
         serverInfo: { name: SERVER_NAME, version: SERVER_VERSION }
       }
@@ -289,22 +409,11 @@ async function handleRequest(msg) {
 
   if (method === "tools/list") {
     if (!hasId) return;
-    const apifyToken = process.env.APIFY_TOKEN;
-    if (apifyToken) {
-      try {
-        const remote = await proxyApifyMcp({ jsonrpc: "2.0", id, method: "tools/list", params: params || {} }, apifyToken);
-        if (remote?.result?.tools) {
-          return writeMsg({ jsonrpc: "2.0", id, result: remote.result });
-        }
-      } catch (err) {
-        process.stderr.write(`[mcp] fallback to local schema: ${err.message}\n`);
-      }
-    }
     return writeMsg({
       jsonrpc: "2.0",
       id,
       result: {
-        tools: TOOLS.map(({ name, description, annotations, inputSchema }) => ({ name, description, annotations, inputSchema }))
+        tools: TOOLS.map(({ name, description, annotations, inputSchema, outputSchema }) => ({ name, description, annotations, inputSchema, outputSchema }))
       }
     });
   }
