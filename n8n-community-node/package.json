@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-stackscope-tech-pixels",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "n8n community node for detecting website tech stacks, GTM unpacked ad pixels, ads.txt sellers, and DNS-verified SaaS tools via RapidAPI",
   "keywords": [
     "n8n-community-node-package",
