@@ -9,10 +9,11 @@
  *   - APIFY_TOKEN   (Apify Standby Streamable HTTP MCP backend — Free tier available)
  *   - RAPIDAPI_KEY  (RapidAPI REST backend — Free Basic plan available)
  */
+import { readFileSync } from "node:fs";
 import readline from "node:readline";
 
 const SERVER_NAME = "stackscope-tech-stack-ad-pixel-mcp";
-const SERVER_VERSION = "1.3.2";
+const SERVER_VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const APIFY_MCP_URL = process.env.MCP_ENDPOINT_OVERRIDE || "https://spiky-closet--tech-stack-ad-pixel-detector.apify.actor/mcp";
 const APIFY_URL = "https://apify.com/spiky_closet/tech-stack-ad-pixel-detector";
 const RAPIDAPI_URL = "https://rapidapi.com/HYunLe/api/website-tech-stack-ad-pixels-and-saas-detector";
@@ -73,6 +74,12 @@ const TOOLS = [
           "default": true,
           "description": "Fetch and unpack static GTM containers (gtm.js) for hidden ad pixel IDs.",
           "type": "boolean"
+        },
+        "maxResults": {
+          "default": 0,
+          "description": "Optional cap on emitted matched domains (0 = unlimited; no cursor pagination).",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -91,65 +98,234 @@ const TOOLS = [
     },
     "outputSchema": {
       "type": "object",
-      "required": ["count", "results"],
+      "required": [
+        "count",
+        "results"
+      ],
       "properties": {
-        "count": { "type": "integer", "description": "Number of domain reports in results." },
+        "count": {
+          "type": "integer",
+          "description": "Number of domain reports in results."
+        },
         "results": {
           "type": "array",
           "description": "Domain technology, ad pixel, and DNS SaaS scan reports.",
           "items": {
             "type": "object",
             "properties": {
-              "domain": { "type": "string" },
-              "input": { "type": "string" },
-              "finalUrl": { "type": "string" },
-              "finalDomain": { "type": "string" },
-              "scanStatus": { "type": "string" },
-              "htmlInspected": { "type": "boolean" },
-              "scanConfidence": { "type": "string" },
-              "scanConfidenceScore": { "type": "number" },
-              "scanCoverageNote": { "type": "string" },
-              "scannedAt": { "type": "string" },
-              "httpStatus": { "type": "integer" },
-              "title": { "type": "string" },
-              "scanDurationMs": { "type": "integer" },
-              "summaryBadges": { "type": "string" },
-              "hasAdPixels": { "type": "boolean" },
-              "pixelDetectionMode": { "type": "string" },
-              "consentGated": { "type": "boolean" },
-              "consentTools": { "type": "array", "items": { "type": "string" } },
-              "adPlatforms": { "type": "array", "items": { "type": "string" } },
-              "gtmContainerIds": { "type": "array", "items": { "type": "string" } },
-              "googleAdsIds": { "type": "array", "items": { "type": "string" } },
-              "ga4MeasurementIds": { "type": "array", "items": { "type": "string" } },
-              "metaPixelIds": { "type": "array", "items": { "type": "string" } },
-              "linkedinPartnerIds": { "type": "array", "items": { "type": "string" } },
-              "tiktokPixelIds": { "type": "array", "items": { "type": "string" } },
-              "bingUetIds": { "type": "array", "items": { "type": "string" } },
-              "otherPixelIds": { "type": "object" },
-              "hubspotPortalId": { "type": "string" },
-              "googleAdsTransparencyUrl": { "type": "string" },
-              "emailProvider": { "type": "string" },
-              "emailSenders": { "type": "array", "items": { "type": "string" } },
-              "dmarcPolicy": { "type": "string" },
-              "verifiedDnsSaaS": { "type": "array", "items": { "type": "string" } },
-              "dnsSignalNote": { "type": "string" },
-              "aiAndDevTools": { "type": "array", "items": { "type": "string" } },
-              "crmAndMarketing": { "type": "array", "items": { "type": "string" } },
-              "ecommerceAndPayments": { "type": "array", "items": { "type": "string" } },
-              "frontendAndCms": { "type": "array", "items": { "type": "string" } },
-              "cdnAndInfra": { "type": "array", "items": { "type": "string" } },
-              "totalTechnologies": { "type": "integer" },
-              "technologyNames": { "type": "array", "items": { "type": "string" } },
-              "categories": { "type": "object" },
-              "technologies": { "type": "array", "items": { "type": "object" } },
-              "mxHosts": { "type": "array", "items": { "type": "string" } },
-              "firstPartyGtmDetected": { "type": "boolean" },
-              "firstPartyGtmUrls": { "type": "array", "items": { "type": "string" } },
-              "adsTxt": { "type": "object" },
-              "redirectedDomain": { "type": "boolean" },
-              "mergedInputs": { "type": "array", "items": { "type": "string" } },
-              "consentModeDefaultDenied": { "type": "boolean" }
+              "domain": {
+                "type": "string"
+              },
+              "input": {
+                "type": "string"
+              },
+              "finalUrl": {
+                "type": "string"
+              },
+              "finalDomain": {
+                "type": "string"
+              },
+              "scanStatus": {
+                "type": "string"
+              },
+              "htmlInspected": {
+                "type": "boolean"
+              },
+              "scanConfidence": {
+                "type": "string"
+              },
+              "scanConfidenceScore": {
+                "type": "number"
+              },
+              "scanCoverageNote": {
+                "type": "string"
+              },
+              "scannedAt": {
+                "type": "string"
+              },
+              "httpStatus": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "scanDurationMs": {
+                "type": "integer"
+              },
+              "summaryBadges": {
+                "type": "string"
+              },
+              "hasAdPixels": {
+                "type": "boolean"
+              },
+              "pixelDetectionMode": {
+                "type": "string"
+              },
+              "consentGated": {
+                "type": "boolean"
+              },
+              "consentTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "adPlatforms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gtmContainerIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "googleAdsIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ga4MeasurementIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "metaPixelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "linkedinPartnerIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tiktokPixelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bingUetIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "otherPixelIds": {
+                "type": "object"
+              },
+              "hubspotPortalId": {
+                "type": "string"
+              },
+              "googleAdsTransparencyUrl": {
+                "type": "string"
+              },
+              "emailProvider": {
+                "type": "string"
+              },
+              "emailSenders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dmarcPolicy": {
+                "type": "string"
+              },
+              "verifiedDnsSaaS": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dnsSignalNote": {
+                "type": "string"
+              },
+              "aiAndDevTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "crmAndMarketing": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ecommerceAndPayments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "frontendAndCms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cdnAndInfra": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "totalTechnologies": {
+                "type": "integer"
+              },
+              "technologyNames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "categories": {
+                "type": "object"
+              },
+              "technologies": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "mxHosts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "firstPartyGtmDetected": {
+                "type": "boolean"
+              },
+              "firstPartyGtmUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "adsTxt": {
+                "type": "object"
+              },
+              "redirectedDomain": {
+                "type": "boolean"
+              },
+              "mergedInputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "consentModeDefaultDenied": {
+                "type": "boolean"
+              }
             }
           }
         }
@@ -180,6 +356,12 @@ const TOOLS = [
           "default": false,
           "description": "Filter out domains without active paid ad pixels.",
           "type": "boolean"
+        },
+        "maxResults": {
+          "default": 0,
+          "description": "Optional cap on emitted matched domains (0 = unlimited; no cursor pagination).",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -198,29 +380,89 @@ const TOOLS = [
     },
     "outputSchema": {
       "type": "object",
-      "required": ["count", "results"],
+      "required": [
+        "count",
+        "results"
+      ],
       "properties": {
-        "count": { "type": "integer", "description": "Number of pixel summaries in results." },
+        "count": {
+          "type": "integer",
+          "description": "Number of pixel summaries in results."
+        },
         "results": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "domain": { "type": "string" },
-              "scanStatus": { "type": "string" },
-              "hasAdPixels": { "type": "boolean" },
-              "adPlatforms": { "type": "array", "items": { "type": "string" } },
-              "gtmContainerIds": { "type": "array", "items": { "type": "string" } },
-              "googleAdsIds": { "type": "array", "items": { "type": "string" } },
-              "ga4MeasurementIds": { "type": "array", "items": { "type": "string" } },
-              "metaPixelIds": { "type": "array", "items": { "type": "string" } },
-              "linkedinPartnerIds": { "type": "array", "items": { "type": "string" } },
-              "tiktokPixelIds": { "type": "array", "items": { "type": "string" } },
-              "bingUetIds": { "type": "array", "items": { "type": "string" } },
-              "otherPixelIds": { "type": "object" },
-              "hubspotPortalId": { "type": "string" },
-              "googleAdsTransparencyUrl": { "type": "string" },
-              "adsTxt": { "type": "object" }
+              "domain": {
+                "type": "string"
+              },
+              "scanStatus": {
+                "type": "string"
+              },
+              "hasAdPixels": {
+                "type": "boolean"
+              },
+              "adPlatforms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gtmContainerIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "googleAdsIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ga4MeasurementIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "metaPixelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "linkedinPartnerIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tiktokPixelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bingUetIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "otherPixelIds": {
+                "type": "object"
+              },
+              "hubspotPortalId": {
+                "type": "string"
+              },
+              "googleAdsTransparencyUrl": {
+                "type": "string"
+              },
+              "adsTxt": {
+                "type": "object"
+              }
             }
           }
         }
@@ -255,6 +497,12 @@ const TOOLS = [
             "type": "string"
           },
           "type": "array"
+        },
+        "maxResults": {
+          "default": 0,
+          "description": "Optional cap on emitted matched domains (0 = unlimited; no cursor pagination).",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -273,23 +521,59 @@ const TOOLS = [
     },
     "outputSchema": {
       "type": "object",
-      "required": ["count", "results"],
+      "required": [
+        "count",
+        "results"
+      ],
       "properties": {
-        "count": { "type": "integer", "description": "Number of DNS SaaS summaries in results." },
+        "count": {
+          "type": "integer",
+          "description": "Number of DNS SaaS summaries in results."
+        },
         "results": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "domain": { "type": "string" },
-              "scanStatus": { "type": "string" },
-              "emailProvider": { "type": "string" },
-              "emailSenders": { "type": "array", "items": { "type": "string" } },
-              "dmarcPolicy": { "type": "string" },
-              "verifiedDnsSaaS": { "type": "array", "items": { "type": "string" } },
-              "aiAndDevTools": { "type": "array", "items": { "type": "string" } },
-              "hubspotPortalId": { "type": "string" },
-              "mxHosts": { "type": "array", "items": { "type": "string" } }
+              "domain": {
+                "type": "string"
+              },
+              "scanStatus": {
+                "type": "string"
+              },
+              "emailProvider": {
+                "type": "string"
+              },
+              "emailSenders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dmarcPolicy": {
+                "type": "string"
+              },
+              "verifiedDnsSaaS": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "aiAndDevTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hubspotPortalId": {
+                "type": "string"
+              },
+              "mxHosts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           }
         }
